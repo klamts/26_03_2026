@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Would Like 🌟 - Học Tiếng Anh Vui!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4FC3F7;
+    --sun: #FFD54F;
+    --grass: #81C784;
+    --candy: #F06292;
+    --lavender: #CE93D8;
+    --orange: #FFB74D;
+    --mint: #80CBC4;
+    --coral: #FF8A65;
+    --center-bg: #FF6B6B;
+    --card-radius: 20px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #E3F2FD 0%, #FCE4EC 50%, #F3E5F5 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating stars */
+  .star { position: fixed; pointer-events: none; font-size: 1.4rem; animation: floatStar 6s ease-in-out infinite; opacity: 0.5; z-index: 0; }
+  @keyframes floatStar { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(20deg); } }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .title-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    padding: 16px 40px;
+    border-radius: 60px;
+    box-shadow: 0 8px 32px rgba(255,107,107,0.4), 0 0 0 6px rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    animation: bounceIn 0.8s ease;
+  }
+  @keyframes bounceIn { 0%{transform:scale(0.5);opacity:0} 70%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1} }
+  .subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 3px dashed #FFD54F;
+  }
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+    color: #555;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border: 3px solid transparent;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .tab-btn.active { color: white; border-color: white; }
+  .tab-btn[data-tab="mindmap"].active { background: #FF6B6B; }
+  .tab-btn[data-tab="situations"].active { background: #4FC3F7; }
+  .tab-btn[data-tab="compare"].active { background: #81C784; }
+  .tab-btn[data-tab="dialogues"].active { background: #CE93D8; }
+
+  /* Sections */
+  .section { display: none; padding: 30px 20px 60px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* === MIND MAP === */
+  .mindmap-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    position: relative;
+  }
+  .mindmap-center {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    border-radius: 24px;
+    padding: 28px 40px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(255,107,107,0.4);
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+  }
+  .mindmap-center h2 { font-family: 'Fredoka One', cursive; font-size: 2.2rem; }
+  .mindmap-center p { font-size: 1rem; opacity: 0.9; margin-top: 6px; font-weight: 600; }
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .branch-card {
+    border-radius: var(--card-radius);
+    padding: 22px;
+    color: white;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .branch-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .branch-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+  .branch-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    opacity: 0.3;
+    position: absolute;
+    top: 10px; right: 18px;
+  }
+  .branch-icon { font-size: 2.2rem; margin-bottom: 8px; }
+  .branch-title { font-family: 'Fredoka One', cursive; font-size: 1.25rem; margin-bottom: 4px; }
+  .branch-vi { font-size: 0.85rem; opacity: 0.85; margin-bottom: 12px; font-weight: 600; }
+  .examples { display: flex; flex-direction: column; gap: 6px; }
+  .ex-item {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .audio-btn {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .audio-btn:hover { background: rgba(255,255,255,0.5); transform: scale(1.1); }
+  .audio-btn.playing { animation: pulse 0.6s infinite; background: rgba(255,255,255,0.6); }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+  /* Color per branch */
+  .b1 { background: linear-gradient(135deg, #FF6B9D, #C44BFF); }
+  .b2 { background: linear-gradient(135deg, #4FC3F7, #0077B6); }
+  .b3 { background: linear-gradient(135deg, #FFB74D, #F44336); }
+  .b4 { background: linear-gradient(135deg, #81C784, #2E7D32); }
+  .b5 { background: linear-gradient(135deg, #CE93D8, #6A1B9A); }
+  .b6 { background: linear-gradient(135deg, #80CBC4, #00695C); }
+  .b7 { background: linear-gradient(135deg, #FF8A65, #BF360C); }
+
+  /* Audio counter badge */
+  .audio-count {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  /* === SITUATIONS === */
+  .situation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .sit-card {
+    background: white;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+  }
+  .sit-card:hover { transform: translateY(-4px); }
+  .sit-header {
+    padding: 18px 22px;
+    color: white;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sit-header .icon { font-size: 2rem; }
+  .sit-header h3 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; }
+  .sit-header p { font-size: 0.8rem; opacity: 0.9; font-weight: 600; margin-top: 2px; }
+  .sit-body { padding: 18px 22px; }
+  .sent-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #F8F9FF;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #333;
+    transition: background 0.2s;
+  }
+  .sent-row:hover { background: #EEF2FF; }
+  .sent-row .play-btn {
+    background: none;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sent-row .play-btn:hover { transform: scale(1.1); border-color: #999; }
+  .sent-row .play-btn.playing { animation: pulse 0.6s infinite; background: #fff3; }
+
+  /* === COMPARE TABLE === */
+  .compare-intro {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .compare-intro h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #333; }
+  .compare-intro p { color: #666; font-weight: 600; margin-top: 6px; }
+
+  .compare-wrapper { overflow-x: auto; }
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: white;
+    min-width: 600px;
+  }
+  .compare-table thead tr th {
+    padding: 18px 16px;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: white;
+  }
+  .th-wl { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+  .th-dl { background: linear-gradient(135deg, #4FC3F7, #0077B6); }
+  .th-dw { background: linear-gradient(135deg, #81C784, #2E7D32); }
+  .th-label { background: #F0F4FF; color: #444; }
+
+  .compare-table tbody tr td {
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-bottom: 2px solid #F0F4FF;
+    vertical-align: middle;
+  }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .compare-table tbody tr:hover td { background: #FFF8F0; }
+  .td-label { text-align: left; font-weight: 800; color: #444; background: #FAFBFF; }
+  .pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .pill-formal { background: #FFE0E0; color: #C62828; }
+  .pill-neutral { background: #E0F2FE; color: #01579B; }
+  .pill-informal { background: #E8F5E9; color: #1B5E20; }
+  .pill-yes { background: #E8F5E9; color: #2E7D32; }
+  .pill-no { background: #FFEBEE; color: #C62828; }
+
+  .example-box {
+    background: #F8F9FF;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #444;
+    border-left: 4px solid;
+  }
+
+  .tip-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .tip-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-top: 6px solid;
+  }
+  .tip-card h4 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin-bottom: 8px; }
+  .tip-card ul { list-style: none; }
+  .tip-card ul li { font-size: 0.88rem; font-weight: 600; color: #555; padding: 4px 0; }
+  .tip-card ul li::before { content: '✦ '; }
+
+  /* === DIALOGUES === */
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .dialogue-card {
+    background: white;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .dial-header {
+    padding: 16px 20px;
+    color: white;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dial-header h3 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; }
+  .dial-header span { font-size: 1.8rem; }
+  .dial-body { padding: 20px; }
+  .bubble-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: flex-end;
+  }
+  .bubble-row.right { flex-direction: row-reverse; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+    position: relative;
+  }
+  .bubble.left {
+    background: #F0F4FF;
+    color: #333;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble.right {
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .bubble .vi-note {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.75;
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  .key-phrase {
+    display: inline;
+    background: rgba(255,255,255,0.3);
+    border-radius: 6px;
+    padding: 1px 4px;
+  }
+  .bubble.left .key-phrase {
+    background: rgba(255,107,107,0.15);
+    color: #C62828;
+  }
+
+  /* Section titles */
+  .sec-title {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .sec-title h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: #333;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title p {
+    color: #888;
+    font-weight: 600;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+
+  /* Play all button */
+  .play-all-btn {
+    font-family: 'Fredoka One', cursive;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,107,107,0.35);
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 auto 28px;
+  }
+  .play-all-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,107,0.45); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .nav-tabs { gap: 6px; }
+    .tab-btn { font-size: 0.8rem; padding: 8px 14px; }
+    .branches { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorative stars -->
+<div class="star" style="top:8%;left:5%;animation-delay:0s">⭐</div>
+<div class="star" style="top:15%;right:8%;animation-delay:1s">🌟</div>
+<div class="star" style="top:40%;left:2%;animation-delay:2s">✨</div>
+<div class="star" style="top:60%;right:3%;animation-delay:0.5s">⭐</div>
+<div class="star" style="top:80%;left:7%;animation-delay:1.5s">🌟</div>
+<div class="star" style="top:90%;right:6%;animation-delay:2.5s">✨</div>
+
+<header>
+  <div class="title-badge">🌈 WOULD LIKE 🌈</div>
+  <p class="subtitle">Học Tiếng Anh Vui Cùng Bạn Nhỏ! 🎉</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-tab="mindmap">🗺️ Mind Map</button>
+  <button class="tab-btn" data-tab="situations">📚 Tình Huống</button>
+  <button class="tab-btn" data-tab="compare">⚖️ So Sánh</button>
+  <button class="tab-btn" data-tab="dialogues">💬 Hội Thoại</button>
+</nav>
+
+<!-- ===================== MIND MAP ===================== -->
+<section class="section active" id="mindmap">
+  <div class="sec-title">
+    <h2>🗺️ Bản Đồ Tư Duy</h2>
+    <p>Nhấn ▶️ để nghe phát âm từng câu!</p>
+  </div>
+
+  <div class="mindmap-container">
+    <div class="mindmap-center">
+      <h2>🌟 WOULD LIKE 🌟</h2>
+      <p>= Muốn / Thích (lịch sự) • Dùng khi nói chuyện nhã nhặn!</p>
+      <div style="margin-top:12px;font-size:0.95rem;font-weight:700;opacity:0.9">
+        <span style="background:rgba(255,255,255,0.25);padding:6px 16px;border-radius:20px;">I would like... = I'd like...</span>
+      </div>
+    </div>
+
+    <div class="branches">
+
+      <div class="branch-card b1">
+        <div class="branch-num">1</div>
+        <div class="branch-icon">🍽️</div>
+        <div class="branch-title">Lời Mời Lịch Sự</div>
+        <div class="branch-vi">Mời ai đó đi đâu / làm gì</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to have dinner with me tonight?')">▶️</button>
+            Would you like to have dinner with me tonight?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to go to the cinema this weekend?')">▶️</button>
+            Would you like to go to the cinema this weekend?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to play in the park with me?')">▶️</button>
+            Would you like to play in the park with me? 🌳
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b2">
+        <div class="branch-num">2</div>
+        <div class="branch-icon">❓</div>
+        <div class="branch-title">Hỏi Mong Muốn</div>
+        <div class="branch-vi">Muốn ăn gì? Uống gì? Làm gì?</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'What would you like for lunch?')">▶️</button>
+            What would you like for lunch?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'What would you like to drink: coffee or tea?')">▶️</button>
+            What would you like to drink: coffee or tea?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'What would you like to do today?')">▶️</button>
+            What would you like to do today? 😊
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b3">
+        <div class="branch-num">3</div>
+        <div class="branch-icon">🍰</div>
+        <div class="branch-title">Nhà Hàng / Quán Ăn</div>
+        <div class="branch-vi">Nhân viên hỏi khách muốn gì</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to see the menu?')">▶️</button>
+            Would you like to see the menu?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to order something?')">▶️</button>
+            Would you like to order something?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like some more juice?')">▶️</button>
+            Would you like some more juice? 🧃
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b4">
+        <div class="branch-num">4</div>
+        <div class="branch-icon">🤝</div>
+        <div class="branch-title">Đề Nghị Giúp Đỡ</div>
+        <div class="branch-vi">Lịch sự hỏi có cần giúp không</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like me to help you with your bags?')">▶️</button>
+            Would you like me to help you with your bags?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like me to show you the way?')">▶️</button>
+            Would you like me to show you the way?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like me to open the door for you?')">▶️</button>
+            Would you like me to open the door for you? 🚪
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b5">
+        <div class="branch-num">5</div>
+        <div class="branch-icon">🍕</div>
+        <div class="branch-title">Gọi Món / Đặt Đồ Ăn</div>
+        <div class="branch-vi">Khách nói muốn gì một cách lịch sự</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'I would like a pizza, please.')">▶️</button>
+            I would like a pizza, please.
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'We would like to order two coffees.')">▶️</button>
+            We would like to order two coffees.
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'I would like a glass of orange juice, please.')">▶️</button>
+            I'd like a glass of orange juice, please. 🍊
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b6">
+        <div class="branch-num">6</div>
+        <div class="branch-icon">🎉</div>
+        <div class="branch-title">Mời Tham Gia Sự Kiện</div>
+        <div class="branch-vi">Mời dự tiệc, nhóm, hoạt động</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to come to the party on Saturday?')">▶️</button>
+            Would you like to come to the party on Saturday?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to join our team?')">▶️</button>
+            Would you like to join our team?
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'Would you like to join our English club?')">▶️</button>
+            Would you like to join our English club? 📖
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+      <div class="branch-card b7">
+        <div class="branch-num">7</div>
+        <div class="branch-icon">💭</div>
+        <div class="branch-title">Mong Muốn Cá Nhân</div>
+        <div class="branch-vi">Nói về điều mình muốn làm</div>
+        <div class="examples">
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'I would like to travel to Japan next year.')">▶️</button>
+            I would like to travel to Japan next year.
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'She would like to study abroad.')">▶️</button>
+            She would like to study abroad.
+          </div>
+          <div class="ex-item">
+            <button class="audio-btn" onclick="speak(this,'I would like to be a doctor when I grow up.')">▶️</button>
+            I'd like to be a doctor when I grow up. 👨‍⚕️
+          </div>
+        </div>
+        <div class="audio-count">🎵 Nhấn ▶️ để nghe</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SITUATIONS ===================== -->
+<section class="section" id="situations">
+  <div class="sec-title">
+    <h2>📚 Các Tình Huống Thực Tế</h2>
+    <p>Xem và nghe từng câu theo hoàn cảnh cụ thể</p>
+  </div>
+
+  <div class="situation-grid">
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#FF6B9D,#C44BFF)">
+        <div class="icon">🍽️</div>
+        <div>
+          <h3>Tình Huống 1: Nhà Hàng</h3>
+          <p>At the restaurant • Ở nhà hàng</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Good evening! Would you like to see the menu?')">▶</button> Good evening! Would you like to see the menu?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Yes, please. I would like the grilled chicken.')">▶</button> Yes, please. I'd like the grilled chicken.</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like something to drink?')">▶</button> Would you like something to drink?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like a glass of water, please.')">▶</button> I'd like a glass of water, please.</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like dessert?')">▶</button> Would you like dessert? 🍰</div>
+      </div>
+    </div>
+
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#4FC3F7,#0077B6)">
+        <div class="icon">🏪</div>
+        <div>
+          <h3>Tình Huống 2: Cửa Hàng</h3>
+          <p>At the shop • Mua sắm</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Hello! Can I help you?')">▶</button> Hello! Can I help you?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Yes. I would like to buy a birthday cake.')">▶</button> Yes. I'd like to buy a birthday cake. 🎂</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like it in chocolate or vanilla?')">▶</button> Would you like it in chocolate or vanilla?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like chocolate, please.')">▶</button> I'd like chocolate, please.</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like a gift box?')">▶</button> Would you like a gift box? 🎁</div>
+      </div>
+    </div>
+
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#81C784,#2E7D32)">
+        <div class="icon">🎒</div>
+        <div>
+          <h3>Tình Huống 3: Ở Trường</h3>
+          <p>At school • Học sinh & Giáo viên</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like to share your answer with the class?')">▶</button> Would you like to share your answer?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Yes, I would like to try.')">▶</button> Yes, I would like to try. ✋</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like me to help you with your homework?')">▶</button> Would you like me to help you with your homework?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like to know more about dinosaurs!')">▶</button> I'd like to know more about dinosaurs! 🦕</div>
+      </div>
+    </div>
+
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#CE93D8,#6A1B9A)">
+        <div class="icon">🎮</div>
+        <div>
+          <h3>Tình Huống 4: Vui Chơi</h3>
+          <p>Playtime • Thời gian chơi</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like to play video games with me?')">▶</button> Would you like to play video games with me? 🎮</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Sure! I would like that very much!')">▶</button> Sure! I'd like that very much! 😄</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like to be on my team?')">▶</button> Would you like to be on my team?</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like to play soccer in the park.')">▶</button> I'd like to play soccer in the park. ⚽</div>
+      </div>
+    </div>
+
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#FFB74D,#F44336)">
+        <div class="icon">✈️</div>
+        <div>
+          <h3>Tình Huống 5: Du Lịch</h3>
+          <p>Travel • Đi du lịch</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like a window seat or an aisle seat?')">▶</button> Would you like a window seat or an aisle seat? 🪟</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like a window seat, please.')">▶</button> I'd like a window seat, please.</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like me to take a photo for you?')">▶</button> Would you like me to take a photo for you? 📸</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Yes! I would like that very much, thank you!')">▶</button> Yes! I'd like that very much, thank you!</div>
+      </div>
+    </div>
+
+    <div class="sit-card">
+      <div class="sit-header" style="background:linear-gradient(135deg,#80CBC4,#00695C)">
+        <div class="icon">🎂</div>
+        <div>
+          <h3>Tình Huống 6: Sinh Nhật</h3>
+          <p>Birthday party • Tiệc sinh nhật</p>
+        </div>
+      </div>
+      <div class="sit-body">
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like to come to my birthday party?')">▶</button> Would you like to come to my birthday party? 🎉</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Yes! I would love to come!')">▶</button> Yes! I would love to come! 🥳</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'Would you like a slice of birthday cake?')">▶</button> Would you like a slice of birthday cake? 🎂</div>
+        <div class="sent-row"><button class="play-btn" onclick="speak(this,'I would like the one with strawberries, please!')">▶</button> I'd like the one with strawberries, please! 🍓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARE ===================== -->
+<section class="section" id="compare">
+  <div class="compare-intro">
+    <h2>⚖️ Bảng So Sánh</h2>
+    <p>Would like vs Do you like vs Do you want — Đừng nhầm lẫn nhé! 😊</p>
+  </div>
+
+  <div class="compare-wrapper">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="th-label" style="background:#F0F4FF;color:#444;text-align:left;padding-left:18px;">📋 Tiêu Chí</th>
+          <th class="th-wl">🌟 WOULD LIKE<br><small style="font-family:Nunito;font-size:0.75rem;font-weight:700">Would you like...?</small></th>
+          <th class="th-dl">💙 DO YOU LIKE<br><small style="font-family:Nunito;font-size:0.75rem;font-weight:700">Do you like...?</small></th>
+          <th class="th-dw">💚 DO YOU WANT<br><small style="font-family:Nunito;font-size:0.75rem;font-weight:700">Do you want...?</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-label">🎯 Ý nghĩa chính</td>
+          <td>Muốn <strong>lúc này</strong> (lịch sự)</td>
+          <td>Thích <strong>nói chung</strong> / sở thích</td>
+          <td>Muốn <strong>lúc này</strong> (bình thường)</td>
+        </tr>
+        <tr>
+          <td class="td-label">⏰ Thời điểm</td>
+          <td>Hiện tại / tương lai gần</td>
+          <td>Nói về sở thích lâu dài</td>
+          <td>Hiện tại / tương lai gần</td>
+        </tr>
+        <tr>
+          <td class="td-label">🎩 Mức độ lịch sự</td>
+          <td><span class="pill pill-formal">✨ Rất lịch sự</span></td>
+          <td><span class="pill pill-neutral">😊 Trung tính</span></td>
+          <td><span class="pill pill-informal">😎 Thân mật hơn</span></td>
+        </tr>
+        <tr>
+          <td class="td-label">🏢 Dùng ở đâu</td>
+          <td>Nhà hàng, khách sạn, công sở, gặp lần đầu</td>
+          <td>Trò chuyện thông thường, giới thiệu bản thân</td>
+          <td>Bạn bè, gia đình, ngữ cảnh thân mật</td>
+        </tr>
+        <tr>
+          <td class="td-label">❓ Dạng câu hỏi</td>
+          <td><em>Would you like some tea?</em></td>
+          <td><em>Do you like tea?</em></td>
+          <td><em>Do you want some tea?</em></td>
+        </tr>
+        <tr>
+          <td class="td-label">💬 Câu trả lời</td>
+          <td>Yes, please / No, thank you</td>
+          <td>Yes, I do / No, I don't</td>
+          <td>Yes, I do / No, I don't</td>
+        </tr>
+        <tr>
+          <td class="td-label">🍎 Ví dụ so sánh</td>
+          <td><em>"Would you like an apple?" → Mời ngay bây giờ</em></td>
+          <td><em>"Do you like apples?" → Bạn có thích táo không?</em></td>
+          <td><em>"Do you want an apple?" → Bạn có muốn táo không?</em></td>
+        </tr>
+        <tr>
+          <td class="td-label">🔄 Có thể rút gọn?</td>
+          <td><span class="pill pill-yes">✅ I'd like</span></td>
+          <td><span class="pill pill-no">❌ Không</span></td>
+          <td><span class="pill pill-no">❌ Không</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-cards">
+    <div class="tip-card" style="border-color:#FF6B6B;">
+      <h4 style="color:#FF6B6B;">🌟 Would Like — Dùng khi:</h4>
+      <ul>
+        <li>Gọi món ở nhà hàng</li>
+        <li>Mời ai đó lịch sự</li>
+        <li>Nói chuyện với người lớn tuổi</li>
+        <li>Phỏng vấn, họp hành chuyên nghiệp</li>
+        <li>Muốn gì đó ngay lúc này</li>
+      </ul>
+    </div>
+    <div class="tip-card" style="border-color:#4FC3F7;">
+      <h4 style="color:#0077B6;">💙 Do You Like — Dùng khi:</h4>
+      <ul>
+        <li>Hỏi về sở thích cá nhân</li>
+        <li>Giới thiệu bản thân với bạn mới</li>
+        <li>Tìm điểm chung với ai đó</li>
+        <li>Nói về thói quen, sở thích lâu dài</li>
+        <li>Trả lời: Yes, I do / No, I don't</li>
+      </ul>
+    </div>
+    <div class="tip-card" style="border-color:#81C784;">
+      <h4 style="color:#2E7D32;">💚 Do You Want — Dùng khi:</h4>
+      <ul>
+        <li>Nói chuyện với bạn bè thân</li>
+        <li>Trong gia đình, môi trường thoải mái</li>
+        <li>Hỏi nhanh, không cần quá lịch sự</li>
+        <li>Trẻ em nói chuyện với nhau</li>
+        <li>Nhắn tin, trò chuyện hàng ngày</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;">
+    <div class="example-box" style="border-color:#FF6B6B;background:#FFF5F5;">
+      <strong>🌟 Would like (lịch sự):</strong> "Sir, would you like to see the dessert menu?" — Nhân viên nhà hàng hỏi khách
+    </div>
+    <div class="example-box" style="border-color:#4FC3F7;background:#F0FAFF;margin-top:10px;">
+      <strong>💙 Do you like (sở thích):</strong> "Do you like ice cream?" — Hỏi bạn có thích kem không (nói chung)
+    </div>
+    <div class="example-box" style="border-color:#81C784;background:#F0FFF4;margin-top:10px;">
+      <strong>💚 Do you want (thân mật):</strong> "Hey, do you want some ice cream?" — Hỏi bạn thân có muốn ăn kem không ngay lúc đó
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIALOGUES ===================== -->
+<section class="section" id="dialogues">
+  <div class="sec-title">
+    <h2>💬 Hội Thoại Đơn Giản</h2>
+    <p>Các đoạn hội thoại ngắn, dễ nhớ cho trẻ em! 🎯</p>
+  </div>
+
+  <div class="dialogue-grid">
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#FF6B9D,#C44BFF)">
+        <h3>🍕 Gọi Đồ Ăn</h3>
+        <span>🍽️</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#FFE0F0">👩‍🍳</div>
+          <div class="bubble left">
+            <span class="key-phrase">Would you like</span> to order now?
+            <span class="vi-note">Bạn muốn gọi món chưa?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E0F0FF">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#FF6B9D,#C44BFF)">
+            Yes! <span class="key-phrase">I'd like</span> a pizza, please!
+            <span class="vi-note">Vâng! Cho tôi một chiếc pizza!</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#FFE0F0">👩‍🍳</div>
+          <div class="bubble left">
+            <span class="key-phrase">Would you like</span> a drink with that?
+            <span class="vi-note">Bạn có muốn đồ uống không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E0F0FF">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#FF6B9D,#C44BFF)">
+            <span class="key-phrase">I'd like</span> orange juice, please! 🧃
+            <span class="vi-note">Cho tôi nước cam!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#4FC3F7,#0077B6)">
+        <h3>🎉 Mời Sinh Nhật</h3>
+        <span>🎂</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E0F7FF">👦</div>
+          <div class="bubble left">
+            Hi Lily! <span class="key-phrase">Would you like</span> to come to my birthday party?
+            <span class="vi-note">Lily ơi, bạn có muốn đến tiệc sinh nhật của mình không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#FFF0E0">👧</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#4FC3F7,#0077B6)">
+            Yes! I <span class="key-phrase">would love</span> to come! When is it? 🥳
+            <span class="vi-note">Có chứ! Mình rất muốn đến! Khi nào vậy?</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E0F7FF">👦</div>
+          <div class="bubble left">
+            Saturday at 3pm! <span class="key-phrase">Would you like</span> to bring a friend?
+            <span class="vi-note">Thứ 7 lúc 3 giờ! Bạn có muốn mang theo bạn không?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#81C784,#2E7D32)">
+        <h3>🛒 Mua Sắm</h3>
+        <span>🏪</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E8F5E9">🧑‍💼</div>
+          <div class="bubble left">
+            Hello! <span class="key-phrase">Would you like</span> any help today?
+            <span class="vi-note">Xin chào! Tôi có thể giúp gì cho bạn hôm nay không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#FFF3E0">👧</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#81C784,#2E7D32)">
+            Yes! <span class="key-phrase">I'd like</span> to buy a pencil case. 🖊️
+            <span class="vi-note">Vâng! Tôi muốn mua một hộp bút.</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E8F5E9">🧑‍💼</div>
+          <div class="bubble left">
+            <span class="key-phrase">Would you like</span> the pink one or the blue one?
+            <span class="vi-note">Bạn muốn cái màu hồng hay màu xanh?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#FFF3E0">👧</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#81C784,#2E7D32)">
+            <span class="key-phrase">I'd like</span> the pink one, please! 💕
+            <span class="vi-note">Cho tôi cái màu hồng!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#CE93D8,#6A1B9A)">
+        <h3>🎮 Rủ Bạn Chơi</h3>
+        <span>⚽</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#F3E5F5">👦</div>
+          <div class="bubble left">
+            Tom! <span class="key-phrase">Would you like</span> to play soccer with us?
+            <span class="vi-note">Tom! Bạn có muốn chơi bóng đá với bọn mình không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E8F5E9">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#CE93D8,#6A1B9A)">
+            Sure! I <span class="key-phrase">would like</span> that! ⚽
+            <span class="vi-note">Được chứ! Mình muốn chơi lắm!</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#F3E5F5">👦</div>
+          <div class="bubble left">
+            <span class="key-phrase">Would you like</span> to be on the red team or blue team?
+            <span class="vi-note">Bạn muốn ở đội đỏ hay đội xanh?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E8F5E9">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#CE93D8,#6A1B9A)">
+            <span class="key-phrase">I'd like</span> the red team! 🔴
+            <span class="vi-note">Mình chọn đội đỏ!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#FFB74D,#F44336)">
+        <h3>✈️ Trên Máy Bay</h3>
+        <span>🛫</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#FFF3E0">👩‍✈️</div>
+          <div class="bubble left">
+            Good morning! <span class="key-phrase">Would you like</span> some juice or water?
+            <span class="vi-note">Chào buổi sáng! Bạn muốn nước cam hay nước lọc?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E3F2FD">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#FFB74D,#F44336)">
+            <span class="key-phrase">I'd like</span> apple juice, please! 🍎
+            <span class="vi-note">Cho tôi nước táo nhé!</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#FFF3E0">👩‍✈️</div>
+          <div class="bubble left">
+            Of course! <span class="key-phrase">Would you like</span> a snack too?
+            <span class="vi-note">Tất nhiên! Bạn có muốn ăn vặt không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#E3F2FD">🧒</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#FFB74D,#F44336)">
+            Yes please! <span class="key-phrase">I'd like</span> some cookies! 🍪
+            <span class="vi-note">Vâng! Cho tôi bánh quy!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dial-header" style="background:linear-gradient(135deg,#80CBC4,#00695C)">
+        <h3>📚 Ở Thư Viện</h3>
+        <span>📖</span>
+      </div>
+      <div class="dial-body">
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E0F2F1">👩‍🏫</div>
+          <div class="bubble left">
+            Hi there! <span class="key-phrase">Would you like</span> me to help you find a book?
+            <span class="vi-note">Xin chào! Tôi có thể giúp bạn tìm sách không?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#F3E5F5">👧</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#80CBC4,#00695C)">
+            Yes! <span class="key-phrase">I'd like</span> a book about animals. 🐘
+            <span class="vi-note">Vâng! Tôi muốn sách về động vật.</span>
+          </div>
+        </div>
+        <div class="bubble-row">
+          <div class="avatar" style="background:#E0F2F1">👩‍🏫</div>
+          <div class="bubble left">
+            <span class="key-phrase">Would you like</span> a funny book or a factual one?
+            <span class="vi-note">Bạn muốn sách vui nhộn hay sách kiến thức?</span>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar" style="background:#F3E5F5">👧</div>
+          <div class="bubble right" style="background:linear-gradient(135deg,#80CBC4,#00695C)">
+            <span class="key-phrase">I'd like</span> a funny one, please! 😂
+            <span class="vi-note">Cho tôi cuốn vui nhộn nhé!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  🌟 Học Tiếng Anh Mỗi Ngày — Would Like • Dành Cho Bé Yêu 🌟<br>
+  <span style="font-size:0.75rem;">Nhấn ▶️ trên mỗi câu để nghe phát âm chuẩn!</span>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // TTS with visual feedback
+  let currentUtterance = null;
+  let currentBtn = null;
+
+  function speak(btn, text) {
+    // Stop if same button playing
+    if (currentBtn === btn && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      btn.textContent = '▶️';
+      btn.classList.remove('playing');
+      currentBtn = null;
+      currentUtterance = null;
+      return;
+    }
+
+    // Stop any ongoing speech
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+    if (currentBtn) {
+      currentBtn.textContent = currentBtn.classList.contains('play-btn') ? '▶' : '▶️';
+      currentBtn.classList.remove('playing');
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    utter.pitch = 1.1;
+
+    // Pick child-friendly voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v =>
+      v.lang.startsWith('en') && (
+        v.name.toLowerCase().includes('samantha') ||
+        v.name.toLowerCase().includes('karen') ||
+        v.name.toLowerCase().includes('female') ||
+        v.name.toLowerCase().includes('zira')
+      )
+    ) || voices.find(v => v.lang.startsWith('en'));
+    if (preferred) utter.voice = preferred;
+
+    btn.textContent = '⏸️';
+    btn.classList.add('playing');
+    currentBtn = btn;
+    currentUtterance = utter;
+
+    utter.onend = utter.onerror = () => {
+      btn.textContent = btn.classList.contains('play-btn') ? '▶' : '▶️';
+      btn.classList.remove('playing');
+      if (currentBtn === btn) {
+        currentBtn = null;
+        currentUtterance = null;
+      }
+    };
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Load voices
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>

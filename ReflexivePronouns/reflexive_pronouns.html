@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflexive Pronouns 🪞</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(160deg,#FFF0FB 0%,#EEF6FF 40%,#F0FFF4 80%,#FFFBEB 100%);
+  min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,#FF6B9D33 2px,transparent 2px),
+    radial-gradient(circle,#3B82F633 2px,transparent 2px),
+    radial-gradient(circle,#22C55E33 2px,transparent 2px),
+    radial-gradient(circle,#EAB30833 2px,transparent 2px);
+  background-size:60px 60px,80px 80px,70px 70px,90px 90px;
+  background-position:0 0,30px 30px,15px 50px,50px 10px;
+}
+.page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 14px 70px;}
+
+/* HEADER */
+header{text-align:center;padding:44px 16px 24px;position:relative;z-index:1;}
+.hdr-icon{font-size:4rem;display:block;animation:wobble 3s ease-in-out infinite;}
+@keyframes wobble{0%,100%{transform:rotate(-8deg) scale(1);}50%{transform:rotate(8deg) scale(1.12);}}
+h1{
+  font-family:'Baloo 2',cursive;font-weight:800;
+  font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;
+  background:linear-gradient(135deg,#FF6B9D,#A855F7,#3B82F6,#06B6D4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:6px;
+}
+.subtitle{font-size:1rem;font-weight:700;color:#777;}
+
+/* NAV */
+.nav{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  padding:14px 12px;position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,0.9);backdrop-filter:blur(18px);
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,#FF6B9D,#A855F7,#3B82F6,#06B6D4,#22C55E,#EAB308) 1;
+}
+.nav-btn{
+  font-family:'Baloo 2',cursive;font-size:.88rem;font-weight:700;
+  padding:9px 20px;border-radius:50px;border:2.5px solid transparent;
+  cursor:pointer;background:#F1F5FF;color:#555;
+  transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.13);}
+.nav-btn[data-tab="table"].active  {background:linear-gradient(135deg,#FF6B9D,#A855F7);color:#fff;box-shadow:0 4px 18px rgba(168,85,247,.4);}
+.nav-btn[data-tab="note"].active   {background:linear-gradient(135deg,#F97316,#EAB308);color:#fff;box-shadow:0 4px 18px rgba(249,115,22,.4);}
+.nav-btn[data-tab="exercise"].active{background:linear-gradient(135deg,#06B6D4,#22C55E);color:#fff;box-shadow:0 4px 18px rgba(6,182,212,.4);}
+.nav-btn[data-tab="cheatsheet"].active{background:linear-gradient(135deg,#6366F1,#3B82F6);color:#fff;box-shadow:0 4px 18px rgba(99,102,241,.4);}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .4s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sec-title{text-align:center;padding:28px 0 18px;}
+.sec-title h2{font-family:'Baloo 2',cursive;font-size:clamp(1.4rem,4vw,2rem);font-weight:800;color:#333;}
+.sec-title p{color:#888;font-size:.9rem;font-weight:600;margin-top:4px;}
+
+/* PART LABEL BAR */
+.part-bar{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  padding:11px 16px;border-radius:14px;border-left:5px solid;
+}
+.part-bar .folder{font-size:1.3rem;}
+.part-bar .info{font-family:'Baloo 2',cursive;font-weight:800;font-size:.92rem;}
+.part-bar code{background:#fff;padding:2px 8px;border-radius:6px;color:#7C3AED;font-size:.82rem;}
+
+/* ═══════════════════════════════
+   AUDIO PILL BUTTON
+═══════════════════════════════ */
+.ap{
+  display:inline-flex;align-items:center;gap:0;
+  border-radius:50px;overflow:hidden;
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+  cursor:pointer;border:none;padding:0;
+  flex-shrink:0;transition:transform .2s,box-shadow .2s;
+  font-family:'Baloo 2',cursive;
+}
+.ap:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 18px rgba(0,0,0,.22);}
+.ap:active{transform:scale(.96);}
+.ap .pi{
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;color:#fff;flex-shrink:0;
+}
+.ap .fl{
+  padding:0 11px 0 5px;font-size:.7rem;font-weight:800;
+  color:rgba(255,255,255,.95);letter-spacing:.3px;white-space:nowrap;
+  line-height:36px;
+}
+.ap.playing .pi{animation:pulseI .5s infinite alternate;}
+@keyframes pulseI{from{opacity:1;transform:scale(1)}to{opacity:.65;transform:scale(1.2)}}
+
+/* Part1 pills */
+.a11{background:linear-gradient(90deg,#FF6B9D,#FFB3CC);} .a11 .pi{background:#FF6B9D;}
+.a12{background:linear-gradient(90deg,#A855F7,#C084FC);} .a12 .pi{background:#A855F7;}
+.a13{background:linear-gradient(90deg,#3B82F6,#60A5FA);} .a13 .pi{background:#3B82F6;}
+.a14{background:linear-gradient(90deg,#22C55E,#4ADE80);} .a14 .pi{background:#22C55E;}
+.a15{background:linear-gradient(90deg,#F97316,#FBBF24);} .a15 .pi{background:#F97316;}
+.a16{background:linear-gradient(90deg,#06B6D4,#67E8F9);} .a16 .pi{background:#06B6D4;}
+.a17{background:linear-gradient(90deg,#6366F1,#818CF8);} .a17 .pi{background:#6366F1;}
+.a18{background:linear-gradient(90deg,#14B8A6,#5EEAD4);} .a18 .pi{background:#14B8A6;}
+/* Part2 pills */
+.a21{background:linear-gradient(90deg,#F97316,#FBBF24);} .a21 .pi{background:#F97316;}
+.a22{background:linear-gradient(90deg,#EAB308,#FDE047);} .a22 .pi{background:#CA8A04;}
+.a23{background:linear-gradient(90deg,#06B6D4,#67E8F9);} .a23 .pi{background:#06B6D4;}
+.a24{background:linear-gradient(90deg,#22C55E,#86EFAC);} .a24 .pi{background:#16A34A;}
+.a25{background:linear-gradient(90deg,#A855F7,#D8B4FE);} .a25 .pi{background:#9333EA;}
+/* Part3 pills — 12 lines */
+.a31{background:linear-gradient(90deg,#06B6D4,#22D3EE);} .a31 .pi{background:#0891B2;}
+.a32{background:linear-gradient(90deg,#A855F7,#C084FC);} .a32 .pi{background:#9333EA;}
+.a33{background:linear-gradient(90deg,#FF6B9D,#FDA4AF);} .a33 .pi{background:#E11D48;}
+.a34{background:linear-gradient(90deg,#22C55E,#86EFAC);} .a34 .pi{background:#16A34A;}
+.a35{background:linear-gradient(90deg,#F97316,#FBBF24);} .a35 .pi{background:#EA580C;}
+.a36{background:linear-gradient(90deg,#6366F1,#818CF8);} .a36 .pi{background:#4F46E5;}
+.a37{background:linear-gradient(90deg,#EF4444,#FCA5A5);} .a37 .pi{background:#DC2626;}
+.a38{background:linear-gradient(90deg,#14B8A6,#5EEAD4);} .a38 .pi{background:#0D9488;}
+.a39{background:linear-gradient(90deg,#D946EF,#F0ABFC);} .a39 .pi{background:#C026D3;}
+
+/* TAB1 — pronoun cards */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;}
+.pc{
+  border-radius:20px;padding:18px 18px 16px;
+  transition:transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.pc::before{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.15);pointer-events:none;
+}
+.pc:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 14px 36px rgba(0,0,0,.18);}
+.c1{background:linear-gradient(135deg,#FF6B9D,#FF8FB3);}
+.c2{background:linear-gradient(135deg,#A855F7,#C084FC);}
+.c3{background:linear-gradient(135deg,#EF4444,#FB7185);}
+.c4{background:linear-gradient(135deg,#22C55E,#4ADE80);}
+.c5{background:linear-gradient(135deg,#F97316,#FBBF24);}
+.c6{background:linear-gradient(135deg,#06B6D4,#67E8F9);}
+.c7{background:linear-gradient(135deg,#6366F1,#818CF8);}
+.c8{background:linear-gradient(135deg,#14B8A6,#5EEAD4);}
+.prow{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.pbadge{
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:1.05rem;
+  padding:4px 14px;border-radius:20px;
+  background:rgba(255,255,255,.3);color:#fff;white-space:nowrap;
+}
+.arw{font-size:1.2rem;color:rgba(255,255,255,.7);}
+.rbadge{
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:1.2rem;
+  background:rgba(255,255,255,.95);border-radius:10px;
+  padding:2px 12px;color:#333;
+}
+.sline{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:rgba(255,255,255,.2);border-radius:12px;
+  padding:9px 12px;font-size:.88rem;font-weight:700;color:#fff;
+  margin-top:4px;
+}
+.hl{background:rgba(255,255,255,.9);color:#333;border-radius:6px;padding:1px 6px;font-weight:800;}
+
+/* TAB2 — note */
+.note-card{border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.1);margin-bottom:18px;}
+.nhdr{padding:16px 22px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#F97316,#EAB308);}
+.nhdr h3{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;color:#fff;}
+.nbody{background:#fff;padding:22px;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:540px){.dgrid{grid-template-columns:1fr;}}
+.dbox{border-radius:14px;padding:16px;border:2.5px solid;}
+.dbox.d1{border-color:#06B6D4;background:#F0FDFF;}
+.dbox.d2{border-color:#F97316;background:#FFF7ED;}
+.dlabel{font-family:'Baloo 2',cursive;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.d1 .dlabel{color:#0891B2;} .d2 .dlabel{color:#EA580C;}
+.deng{font-weight:800;font-size:.98rem;color:#222;margin-bottom:6px;line-height:1.5;}
+.dvi{font-size:.82rem;color:#666;font-weight:600;line-height:1.6;}
+.arow{display:flex;align-items:center;gap:8px;margin:8px 0;}
+.vibox{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border-radius:14px;padding:16px 18px;border-left:5px solid #EAB308;}
+.vibox h4{font-family:'Baloo 2',cursive;color:#B45309;font-size:1rem;margin-bottom:10px;}
+.virule{font-size:.88rem;font-weight:600;color:#444;line-height:1.9;}
+.tag{display:inline-block;background:#DBEAFE;color:#1D4ED8;border-radius:6px;padding:0 8px;font-weight:800;margin:0 2px;}
+.tag2{display:inline-block;background:#FEF9C3;color:#92400E;border-radius:6px;padding:0 8px;font-weight:800;margin:0 2px;}
+.mxtitle{font-family:'Baloo 2',cursive;color:#06B6D4;font-size:1rem;font-weight:800;margin:18px 0 10px;}
+.mxrow{
+  display:flex;align-items:center;gap:10px;
+  background:#F8FAFF;border-radius:12px;padding:12px 14px;
+  margin-bottom:8px;border-left:4px solid;flex-wrap:wrap;
+}
+.mxrow .xt{flex:1;min-width:160px;}
+.mxrow .xe{font-weight:700;color:#222;font-size:.9rem;}
+.mxrow .xv{color:#888;font-size:.78rem;font-weight:600;margin-top:2px;}
+.hl2{color:#D97706;font-weight:800;}
+
+/* TAB3 — exercise */
+.exintro{
+  background:linear-gradient(135deg,#EFF6FF,#F0FDF4);
+  border-radius:20px;padding:16px 20px;border-left:5px solid #06B6D4;
+  margin-bottom:18px;font-weight:700;font-size:.9rem;color:#333;line-height:1.7;
+}
+.exintro strong{color:#0891B2;font-family:'Baloo 2',cursive;font-size:1rem;}
+.dcard{border-radius:20px;overflow:hidden;margin-bottom:20px;box-shadow:0 6px 24px rgba(0,0,0,.1);}
+.dhdr{padding:14px 20px;color:#fff;display:flex;align-items:center;gap:10px;}
+.dhdr h3{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:800;}
+.dhdr span{font-size:1.6rem;}
+.dh1{background:linear-gradient(135deg,#06B6D4,#6366F1);}
+.dh2{background:linear-gradient(135deg,#A855F7,#EC4899);}
+.dh3{background:linear-gradient(135deg,#EF4444,#F97316);}
+.dbody{background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:14px;}
+.exline{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+.lb{
+  display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;flex:1;
+}
+.spk{
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:.78rem;
+  padding:3px 12px;border-radius:20px;white-space:nowrap;margin-top:4px;flex-shrink:0;
+}
+.sl{background:#F3E8FF;color:#7C3AED;}
+.sd{background:#CFFAFE;color:#0E7490;}
+.sm{background:#FEF9C3;color:#92400E;}
+.ltxt{font-size:.9rem;font-weight:600;color:#333;line-height:1.8;flex:1;min-width:180px;}
+/* choices */
+.cw{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle;margin:0 3px;}
+.cb{
+  font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;
+  padding:3px 13px;border-radius:20px;
+  border:2.5px solid #CBD5E1;background:#F8FAFC;color:#444;
+  cursor:pointer;transition:all .18s;
+}
+.cb:hover:not(.locked){border-color:#A855F7;background:#FAF5FF;color:#7C3AED;transform:scale(1.05);}
+.cb.selected{border-color:#6366F1;background:#EEF2FF;color:#4338CA;}
+.cb.correct{background:#DCFCE7!important;border-color:#22C55E!important;color:#15803D!important;font-weight:800;}
+.cb.wrong  {background:#FEE2E2!important;border-color:#EF4444!important;color:#B91C1C!important;text-decoration:line-through;opacity:.7;}
+.cb.locked{cursor:default;}
+/* score */
+.rarea{text-align:center;margin-top:24px;}
+.chkbtn{
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:1.1rem;
+  padding:14px 48px;border-radius:50px;border:none;
+  background:linear-gradient(135deg,#06B6D4,#22C55E);color:#fff;
+  cursor:pointer;box-shadow:0 6px 22px rgba(6,182,212,.38);
+  transition:all .3s;
+}
+.chkbtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(6,182,212,.48);}
+.chkbtn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.scard{
+  display:none;background:#fff;border-radius:20px;
+  padding:26px;margin-top:20px;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);
+  border-top:6px solid transparent;
+  border-image:linear-gradient(90deg,#06B6D4,#22C55E) 1;
+}
+.scard.show{display:block;animation:fadeUp .5s ease;}
+.snum{
+  font-family:'Baloo 2',cursive;font-size:3.6rem;font-weight:800;
+  background:linear-gradient(135deg,#F97316,#EAB308);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.smsg{font-size:1.1rem;font-weight:800;color:#333;margin-top:6px;}
+.ssub{font-size:.85rem;color:#888;font-weight:600;margin-top:4px;}
+.rtbtn{
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:.9rem;
+  padding:10px 30px;border-radius:50px;
+  border:2.5px solid #06B6D4;background:transparent;color:#0891B2;
+  cursor:pointer;margin-top:14px;transition:all .2s;
+}
+.rtbtn:hover{background:#ECFEFF;}
+.akey{margin-top:18px;background:#F8FAFC;border-radius:14px;padding:18px;}
+.akey h4{font-family:'Baloo 2',cursive;color:#D97706;font-size:1rem;margin-bottom:10px;}
+.arow2{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #E2E8F0;font-size:.84rem;font-weight:600;}
+.arow2:last-child{border-bottom:none;}
+.an{color:#94A3B8;min-width:22px;font-weight:800;}
+.ac{color:#16A34A;font-weight:800;}
+.ae{color:#94A3B8;font-size:.78rem;margin-top:2px;}
+
+/* TAB4 — cheatsheet */
+.cswrap{overflow-x:auto;}
+.cstbl{
+  width:100%;border-collapse:separate;border-spacing:0;
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 6px 24px rgba(0,0,0,.1);min-width:520px;
+}
+.cstbl thead th{
+  padding:14px 14px;text-align:center;
+  font-family:'Baloo 2',cursive;font-size:.92rem;font-weight:800;color:#fff;
+}
+.th1{background:linear-gradient(135deg,#FF6B9D,#A855F7);}
+.th2{background:linear-gradient(135deg,#A855F7,#6366F1);}
+.th3{background:linear-gradient(135deg,#06B6D4,#22C55E);}
+.th4{background:linear-gradient(135deg,#F97316,#EAB308);}
+.cstbl tbody td{
+  background:#fff;padding:11px 14px;border-bottom:2px solid #F1F5F9;
+  text-align:center;font-size:.87rem;font-weight:600;color:#333;
+  transition:background .2s;vertical-align:middle;
+}
+.cstbl tbody tr:hover td{background:#FAFBFF;}
+.cstbl tbody tr:last-child td{border-bottom:none;}
+.tds{text-align:left;color:#64748B;font-weight:700;}
+.tdr{font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;color:#7C3AED;}
+.tdu1{color:#0E7490;}.tdu2{color:#B45309;}
+.tipwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px;}
+.tipbox{background:#fff;border-radius:16px;padding:16px;border-top:5px solid;box-shadow:0 4px 14px rgba(0,0,0,.07);}
+.tipbox h4{font-family:'Baloo 2',cursive;font-size:1rem;margin-bottom:8px;}
+.tipbox ul{list-style:none;}
+.tipbox li{font-size:.83rem;font-weight:600;color:#555;padding:3px 0;line-height:1.5;}
+.tipbox li::before{content:'▸ ';}
+
+footer{text-align:center;padding:20px;color:#aaa;font-size:.82rem;font-weight:700;}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="hdr-icon">🪞</span>
+  <h1>Reflexive Pronouns</h1>
+  <p class="subtitle">🌈 Đại từ phản thân — Học vui, nhớ lâu! 🎉</p>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" data-tab="table">📋 Bảng Tổng Hợp</button>
+  <button class="nav-btn" data-tab="note">📌 Ghi Chú</button>
+  <button class="nav-btn" data-tab="exercise">✏️ Bài Tập</button>
+  <button class="nav-btn" data-tab="cheatsheet">🗒️ Cheat Sheet</button>
+</nav>
+
+<div class="page">
+
+<!-- ══════════ TAB 1 ══════════ -->
+<div class="sec active" id="table">
+  <div class="sec-title">
+    <h2>🪞 Reflexive Pronouns — 8 Đại Từ Phản Thân</h2>
+    <p>🔊 Nhấn nút màu để nghe audio — tên file hiển thị trên nút!</p>
+     <button class="ap a14" onclick="play(this,'part1/9.wav','Reflexive Pronouns')"><span class="pi">▶</span><span class="fl">part1/4.wav</span></button>
+  </div>
+  <div style="max-width:600px;margin:20px auto;font-family:Arial,sans-serif">
+
+  <!-- Images -->
+  <div style="display:flex;gap:10px;justify-content:center;margin-bottom:15px">
+    <img src="1.jpg" onclick="toggleNote()" 
+         style="width:120px;height:120px;border-radius:12px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.15)">
+    
+    <img src="2.jpg" onclick="toggleNote()" 
+         style="width:120px;height:120px;border-radius:12px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.15)">
+  </div>
+
+  <!-- Note box -->
+  <div id="noteBox" 
+       style="display:none;background:#f9fbff;border:2px solid #dbeafe;
+              border-radius:14px;padding:16px;line-height:1.6;
+              box-shadow:0 6px 20px rgba(0,0,0,0.08);
+              color:#1e3a8a;font-size:16px">
+
+    <b style="font-size:17px">Reflexive Pronouns</b><br><br>
+
+    Reflexive pronouns là đại từ dùng khi <b>chủ ngữ và tân ngữ là cùng một người/vật</b>.<br><br>
+
+    👉 Nói đơn giản: <b>người làm hành động cũng là người nhận hành động đó.</b>
+
+  </div>
+
+</div>
+  <div class="part-bar" style="background:linear-gradient(135deg,#FFF0FB,#F5F3FF);border-color:#A855F7;">
+    <span class="folder">📁</span>
+    <span class="info" style="color:#7C3AED;">Part 1 — Bảng Tổng Hợp &nbsp;|&nbsp; Audio: <code>part1/1.wav</code> → <code>part1/8.wav</code></span>
+  </div>
+
+  <div class="pgrid">
+    <div class="pc c1">
+      <div class="prow"><span class="pbadge">I</span><span class="arw">→</span><span class="rbadge">myself</span></div>
+      <div class="sline">
+        <button class="ap a11" onclick="play(this,'part1/1.wav','I cut myself with the scissors.')"><span class="pi">▶</span><span class="fl">part1/1.wav</span></button>
+        <span>I cut <span class="hl">myself</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c2">
+      <div class="prow"><span class="pbadge">You</span><span class="arw">→</span><span class="rbadge">yourself</span><span style="font-size:.75rem;color:rgba(255,255,255,.75)">(1 người)</span></div>
+      <div class="sline">
+        <button class="ap a12" onclick="play(this,'part1/2.wav','You cut yourself with the scissors.')"><span class="pi">▶</span><span class="fl">part1/2.wav</span></button>
+        <span>You cut <span class="hl">yourself</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c3">
+      <div class="prow"><span class="pbadge">She</span><span class="arw">→</span><span class="rbadge">herself</span></div>
+      <div class="sline">
+        <button class="ap a13" onclick="play(this,'part1/3.wav','She cut herself with the scissors.')"><span class="pi">▶</span><span class="fl">part1/3.wav</span></button>
+        <span>She cut <span class="hl">herself</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c4">
+      <div class="prow"><span class="pbadge">He</span><span class="arw">→</span><span class="rbadge">himself</span></div>
+      <div class="sline">
+        <button class="ap a14" onclick="play(this,'part1/4.wav','He cut himself with the scissors.')"><span class="pi">▶</span><span class="fl">part1/4.wav</span></button>
+        <span>He cut <span class="hl">himself</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c6">
+      <div class="prow"><span class="pbadge">We</span><span class="arw">→</span><span class="rbadge">ourselves</span class="Ipa"><span>/aʊrˈselvz/</span></div>
+      <div class="sline">
+        <button class="ap a15" onclick="play(this,'part1/5.wav','We cut ourselves with the scissors.')"><span class="pi">▶</span><span class="fl">part1/5.wav</span></button>
+        <span>We cut <span class="hl">ourselves</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c7">
+      <div class="prow"><span class="pbadge">You</span><span class="arw">→</span><span class="rbadge">yourselves</span><span>/jʊrˈselvz/</span><span style="font-size:.75rem;color:rgba(255,255,255,.75)">(nhiều)</span></div>
+      <div class="sline">
+        <button class="ap a16" onclick="play(this,'part1/6.wav','You cut yourselves with the scissors.')"><span class="pi">▶</span><span class="fl">part1/6.wav</span></button>
+        <span>You cut <span class="hl">yourselves</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c5">
+      <div class="prow"><span class="pbadge">They</span><span class="arw">→</span><span class="rbadge">themselves</span><span>/ðəmˈselvz/</span></div>
+      <div class="sline">
+        <button class="ap a17" onclick="play(this,'part1/7.wav','They cut themselves with the scissors.')"><span class="pi">▶</span><span class="fl">part1/7.wav</span></button>
+        <span>They cut <span class="hl">themselves</span> with the scissors.</span>
+      </div>
+    </div>
+    <div class="pc c8">
+      <div class="prow"><span class="pbadge">It</span><span class="arw">→</span><span class="rbadge">itself</span></div>
+      <div class="sline">
+        <button class="ap a18" onclick="play(this,'part1/8.wav','The cat hurt itself.')"><span class="pi">▶</span><span class="fl">part1/8.wav</span></button>
+        <span>The cat hurt <span class="hl">itself</span>.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);border-top:4px solid #A855F7;">
+    <h3 style="font-family:'Baloo 2',cursive;color:#7C3AED;margin-bottom:12px;">💡 Dùng Reflexive Pronoun khi nào?</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+      <div style="background:#F0FDFF;border-radius:12px;padding:12px 14px;border-left:4px solid #06B6D4;">
+        <b style="color:#0891B2;font-family:'Baloo 2',cursive;">📌 Cách 1</b>
+        <p style="font-size:.83rem;color:#555;margin-top:4px;font-weight:600;line-height:1.6;">Chủ ngữ = Tân ngữ (tự làm đau / tác động lên bản thân)<br><b>"I hurt <span style="color:#D97706;">myself</span>."</b></p>
+      </div>
+      <div style="background:#FFFBEB;border-radius:12px;padding:12px 14px;border-left:4px solid #EAB308;">
+        <b style="color:#B45309;font-family:'Baloo 2',cursive;">📌 Cách 2 — by + reflexive</b>
+        <p style="font-size:.83rem;color:#555;margin-top:4px;font-weight:600;line-height:1.6;">Tự làm một mình, không ai giúp<br><b>"I made it <span style="color:#D97706;">by myself</span>."</b></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 2 ══════════ -->
+<div class="sec" id="note">
+  <div class="sec-title">
+    <h2>📌 Ghi Chú — Look at the difference!</h2>
+    <p>Chú ý sự khác biệt quan trọng giữa 2 cách dùng</p>
+  </div>
+
+  <div class="part-bar" style="background:linear-gradient(135deg,#FFF7ED,#FEFCE8);border-color:#F97316;">
+    <span class="folder">📁</span>
+    <span class="info" style="color:#C2410C;">Part 2 — Ghi Chú &nbsp;|&nbsp; Audio: <code>part2/1.wav</code> → <code>part2/5.wav</code></span>
+  </div>
+
+  <div class="note-card">
+    <div class="nhdr"><span style="font-size:1.8rem">⚠️</span><h3>Look at the difference! — Hãy chú ý!</h3></div>
+    <div class="nbody">
+      <div class="dgrid">
+        <div class="dbox d1">
+          <div class="dlabel">🪞 Cách 1 — Tự tác động lên bản thân</div>
+          <div class="deng">"I cut <span style="color:#0E7490;font-weight:800;">myself</span>."</div>
+          <div class="arow">
+            <button class="ap a21" onclick="play(this,'part2/1.wav','I cut myself.')"><span class="pi">▶</span><span class="fl">part2/1.wav</span></button>
+            <span style="font-size:.75rem;color:#888;font-weight:600;">Nghe phát âm</span>
+          </div>
+          <div class="dvi">
+            <b style="color:#0E7490;">= I cut my own body.</b><br>
+            Tôi tự cắt vào chính cơ thể mình.<br>
+            Người thực hiện = người bị tác động → dùng reflexive.
+          </div>
+        </div>
+        <div class="dbox d2">
+          <div class="dlabel">🧰 Cách 2 — Tự làm một mình</div>
+          <div class="deng">"I made the kit <span style="color:#EA580C;font-weight:800;">by myself</span>."</div>
+          <div class="arow">
+            <button class="ap a22" onclick="play(this,'part2/2.wav','I made the first aid kit by myself.')"><span class="pi">▶</span><span class="fl">part2/2.wav</span></button>
+            <span style="font-size:.75rem;color:#888;font-weight:600;">Nghe phát âm</span>
+          </div>
+          <div class="dvi">
+            <b style="color:#EA580C;">= I made the kit alone. No one helped me.</b><br>
+            Tôi tự làm bộ sơ cứu một mình.<br>
+            Không ai giúp → dùng <b>"by + reflexive"</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="vibox">
+        <h4>🇻🇳 Giải Thích Tiếng Việt — Hai Cách Dùng Chính</h4>
+        <div class="virule">
+          <span class="tag">Cách 1</span> <b>Tự tác động lên bản thân</b> — chủ ngữ và tân ngữ là <em>cùng một người</em>.<br>
+          Ví dụ: <i>"She burned <b style="color:#D97706;">herself</b> on the stove."</i> → Cô ấy tự bỏng tay trên bếp.<br><br>
+          <span class="tag2">Cách 2</span> <b>By + reflexive = tự làm một mình, không ai giúp</b>.<br>
+          Ví dụ: <i>"He fixed the bike <b style="color:#D97706;">by himself</b>."</i> → Anh ấy tự sửa xe, không ai giúp.<br><br>
+          <span class="tag">Lưu ý</span> Phải <b>khớp với chủ ngữ</b>: &nbsp;
+          I→<b style="color:#D97706;">myself</b> &nbsp; He→<b style="color:#D97706;">himself</b> &nbsp; She→<b style="color:#D97706;">herself</b> &nbsp;
+          We→<b style="color:#D97706;">ourselves</b> &nbsp; They→<b style="color:#D97706;">themselves</b>
+        </div>
+      </div>
+
+      <div class="mxtitle">🎯 Thêm Ví Dụ Minh Hoạ (với audio)</div>
+      <div class="mxrow" style="border-color:#06B6D4;">
+        <button class="ap a23" onclick="play(this,'part2/3.wav','She introduced herself to the class.')"><span class="pi">▶</span><span class="fl">part2/3.wav</span></button>
+        <div class="xt"><div class="xe">She introduced <span class="hl2">herself</span> to the class.</div><div class="xv">→ Cô ấy tự giới thiệu với cả lớp. <b>(Cách 1)</b></div></div>
+      </div>
+      <div class="mxrow" style="border-color:#EAB308;">
+        <button class="ap a24" onclick="play(this,'part2/4.wav','The children decorated the room by themselves.')"><span class="pi">▶</span><span class="fl">part2/4.wav</span></button>
+        <div class="xt"><div class="xe">The children decorated the room <span class="hl2">by themselves</span>.</div><div class="xv">→ Bọn trẻ tự trang trí, không cần ai giúp. <b>(Cách 2)</b></div></div>
+      </div>
+      <div class="mxrow" style="border-color:#22C55E;">
+        <button class="ap a25" onclick="play(this,'part2/5.wav','He taught himself to play the guitar.')"><span class="pi">▶</span><span class="fl">part2/5.wav</span></button>
+        <div class="xt"><div class="xe">He taught <span class="hl2">himself</span> to play the guitar.</div><div class="xv">→ Anh ấy tự học chơi đàn guitar. <b>(Cách 1 + tự học)</b></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 3 ══════════ -->
+<div class="sec" id="exercise">
+  <div class="sec-title">
+    <h2>✏️ Read &amp; Underline the Correct Words</h2>
+    <p>Mỗi câu có nút audio riêng — nghe rồi chọn từ đúng!</p>
+  </div>
+
+  <div class="part-bar" style="background:linear-gradient(135deg,#ECFDF5,#F0F9FF);border-color:#22C55E;">
+    <span class="folder">📁</span>
+    <span class="info" style="color:#065F46;">Part 3 — Bài Tập &nbsp;|&nbsp; Audio: <code>part3/1.wav</code> → <code>part3/9.wav</code></span>
+  </div>
+
+  <div class="exintro">
+    <strong>📖 Hướng dẫn:</strong> Nhấn nút audio (hiển thị tên file) để nghe câu → chọn từ đúng → nhấn <b style="color:#0891B2;">Kiểm Tra Đáp Án</b>!
+  </div>
+
+  <!-- Dialogue 1 -->
+  <div class="dcard">
+    <div class="dhdr dh1"><span>🧰</span><h3>Đoạn 1 — Making a First-Aid Kit</h3></div>
+    <div class="dbody">
+
+      <div class="exline">
+        <button class="ap a31" onclick="play(this,'part3/1.wav','I want to buy a first aid kit for Mom\'s birthday. What do you think?')"><span class="pi">▶</span><span class="fl">part3/1.wav</span></button>
+        <div class="lb">
+          <span class="spk sl">Lina</span>
+          <div class="ltxt">I want to buy a first-aid kit for Mom's birthday. What do you think?</div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a32" onclick="play(this,'part3/2.wav','Don\'t buy it. Make it yourself. I\'ll help you.')"><span class="pi">▶</span><span class="fl">part3/2.wav</span></button>
+        <div class="lb">
+          <span class="spk sd">Dan</span>
+          <div class="ltxt">Don't buy it. Make it
+            <span class="cw">
+              <button class="cb" data-q="1" data-val="yourself" data-correct="true" onclick="pick(this)">yourself</button>
+              <button class="cb" data-q="1" data-val="himself" onclick="pick(this)">himself</button>
+            </span>. I'll help you.
+          </div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a33" onclick="play(this,'part3/3.wav','Thanks. But I need to buy the bandages. I can\'t make them by myself.')"><span class="pi">▶</span><span class="fl">part3/3.wav</span></button>
+        <div class="lb">
+          <span class="spk sl">Lina</span>
+          <div class="ltxt">Thanks. But I need to buy the bandages. I can't make them
+            <span class="cw">
+              <button class="cb" data-q="2" data-val="by itself" onclick="pick(this)">by itself</button>
+              <button class="cb" data-q="2" data-val="by myself" data-correct="true" onclick="pick(this)">by myself</button>
+            </span>!
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dialogue 2 -->
+  <div class="dcard">
+    <div class="dhdr dh2"><span>🎁</span><h3>Đoạn 2 — Mom Receives the Gift</h3></div>
+    <div class="dbody">
+
+      <div class="exline">
+        <button class="ap a34" onclick="play(this,'part3/4.wav','Thanks, Lina and Dan. Did you make it by yourselves?')"><span class="pi">▶</span><span class="fl">part3/4.wav</span></button>
+        <div class="lb">
+          <span class="spk sm">Mom</span>
+          <div class="ltxt">Thanks, Lina and Dan. Did you make it
+            <span class="cw">
+              <button class="cb" data-q="3" data-val="by yourselves" data-correct="true" onclick="pick(this)">by yourselves</button>
+              <button class="cb" data-q="3" data-val="by ourselves" onclick="pick(this)">by ourselves</button>
+            </span>?
+          </div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a35" onclick="play(this,'part3/5.wav','Well, Dan and I made the box ourselves. And I bought the things.')"><span class="pi">▶</span><span class="fl">part3/5.wav</span></button>
+        <div class="lb">
+          <span class="spk sl">Lina</span>
+          <div class="ltxt">Well, Dan and I made the box
+            <span class="cw">
+              <button class="cb" data-q="4" data-val="himself" onclick="pick(this)">himself</button>
+              <button class="cb" data-q="4" data-val="ourselves" data-correct="true" onclick="pick(this)">ourselves</button>
+            </span>. And I bought the things.
+          </div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a36" onclick="play(this,'part3/6.wav','That\'s wonderful! Next time I burn myself on the stove or your father cuts himself, we can use this!')"><span class="pi">▶</span><span class="fl">part3/6.wav</span></button>
+        <div class="lb">
+          <span class="spk sm">Mom</span>
+          <div class="ltxt">That's wonderful! Next time I burn
+            <span class="cw">
+              <button class="cb" data-q="5" data-val="myself" data-correct="true" onclick="pick(this)">myself</button>
+              <button class="cb" data-q="5" data-val="herself" onclick="pick(this)">herself</button>
+            </span>
+            on the stove or your father cuts
+            <span class="cw">
+              <button class="cb" data-q="6" data-val="itself" onclick="pick(this)">itself</button>
+              <button class="cb" data-q="6" data-val="himself" data-correct="true" onclick="pick(this)">himself</button>
+            </span>, we can use this!
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dialogue 3 -->
+  <div class="dcard">
+    <div class="dhdr dh3"><span>🩹</span><h3>Đoạn 3 — Lina Gets Hurt</h3></div>
+    <div class="dbody">
+
+      <div class="exline">
+        <button class="ap a37" onclick="play(this,'part3/7.wav','Dan, what is Lina doing upstairs?')"><span class="pi">▶</span><span class="fl">part3/7.wav</span></button>
+        <div class="lb">
+          <span class="spk sm">Mom</span>
+          <div class="ltxt">Dan, what is Lina doing upstairs?</div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a38" onclick="play(this,'part3/8.wav','She\'s putting a bandage on her hand because she cut herself.')"><span class="pi">▶</span><span class="fl">part3/8.wav</span></button>
+        <div class="lb">
+          <span class="spk sd">Dan</span>
+          <div class="ltxt">She's putting a bandage on her hand because she cut
+            <span class="cw">
+              <button class="cb" data-q="7" data-val="myself" onclick="pick(this)">myself</button>
+              <button class="cb" data-q="7" data-val="herself" data-correct="true" onclick="pick(this)">herself</button>
+            </span>.
+          </div>
+        </div>
+      </div>
+
+      <div class="exline">
+        <button class="ap a39" onclick="play(this,'part3/9.wav','She\'s doing it by herself?! That\'s not a good idea!')"><span class="pi">▶</span><span class="fl">part3/9.wav</span></button>
+        <div class="lb">
+          <span class="spk sm">Mom</span>
+          <div class="ltxt">She's doing it
+            <span class="cw">
+              <button class="cb" data-q="8" data-val="by himself" onclick="pick(this)">by himself</button>
+              <button class="cb" data-q="8" data-val="by herself" data-correct="true" onclick="pick(this)">by herself</button>
+            </span>?! That's not a good idea!
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="rarea">
+    <button class="chkbtn" id="chkBtn" onclick="check()">🔍 Kiểm Tra Đáp Án</button>
+    <div class="scard" id="scard">
+      <div class="snum" id="snum">0/8</div>
+      <div class="smsg" id="smsg"></div>
+      <div class="ssub" id="ssub"></div>
+      <button class="rtbtn" onclick="reset()">🔄 Làm Lại</button>
+      <div class="akey">
+        <h4>📋 Đáp Án &amp; Giải Thích</h4>
+        <div class="arow2"><span class="an">1.</span><div><div class="ac">yourself</div><div class="ae">Dan nói với Lina (you = Lina) → yourself</div></div></div>
+        <div class="arow2"><span class="an">2.</span><div><div class="ac">by myself</div><div class="ae">Lina (I) tự làm một mình → by myself</div></div></div>
+        <div class="arow2"><span class="an">3.</span><div><div class="ac">by yourselves</div><div class="ae">Mom hỏi Lina & Dan (you plural) → by yourselves</div></div></div>
+        <div class="arow2"><span class="an">4.</span><div><div class="ac">ourselves</div><div class="ae">Lina & Dan (we) cùng làm → ourselves</div></div></div>
+        <div class="arow2"><span class="an">5.</span><div><div class="ac">myself</div><div class="ae">Mom nói về bản thân mình (I) → myself</div></div></div>
+        <div class="arow2"><span class="an">6.</span><div><div class="ac">himself</div><div class="ae">Nói về bố (he = your father) → himself</div></div></div>
+        <div class="arow2"><span class="an">7.</span><div><div class="ac">herself</div><div class="ae">Nói về Lina (she) → herself</div></div></div>
+        <div class="arow2"><span class="an">8.</span><div><div class="ac">by herself</div><div class="ae">Lina (she) tự làm một mình → by herself</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 4 ══════════ -->
+<div class="sec" id="cheatsheet">
+  <div class="sec-title">
+    <h2>🗒️ Cheat Sheet — Bảng Tra Nhanh</h2>
+    <p>Tổng hợp tất cả reflexive pronouns và cách dùng</p>
+  </div>
+  <div class="cswrap">
+    <table class="cstbl">
+      <thead>
+        <tr>
+          <th class="th1">Chủ Ngữ</th>
+          <th class="th2">🪞 Reflexive</th>
+          <th class="th3">Cách 1: Tự tác động</th>
+          <th class="th4">Cách 2: Tự làm 1 mình</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tds">I (Tôi)</td><td class="tdr">myself</td><td class="tdu1">I hurt <b>myself</b>.</td><td class="tdu2">I did it <b>by myself</b>.</td></tr>
+        <tr><td class="tds">You (1 người)</td><td class="tdr">yourself</td><td class="tdu1">You cut <b>yourself</b>.</td><td class="tdu2">Do it <b>by yourself</b>!</td></tr>
+        <tr><td class="tds">He (Anh ấy)</td><td class="tdr">himself</td><td class="tdu1">He burned <b>himself</b>.</td><td class="tdu2">He fixed it <b>by himself</b>.</td></tr>
+        <tr><td class="tds">She (Cô ấy)</td><td class="tdr">herself</td><td class="tdu1">She introduced <b>herself</b>.</td><td class="tdu2">She cooked <b>by herself</b>.</td></tr>
+        <tr><td class="tds">It (Nó)</td><td class="tdr">itself</td><td class="tdu1">The cat hurt <b>itself</b>.</td><td class="tdu2">The door opens <b>by itself</b>.</td></tr>
+        <tr><td class="tds">We (Chúng ta)</td><td class="tdr">ourselves</td><td class="tdu1">We enjoyed <b>ourselves</b>.</td><td class="tdu2">We built it <b>by ourselves</b>.</td></tr>
+        <tr><td class="tds">You (nhiều người)</td><td class="tdr">yourselves</td><td class="tdu1">Help <b>yourselves</b>!</td><td class="tdu2">Did you do it <b>by yourselves</b>?</td></tr>
+        <tr><td class="tds">They (Họ)</td><td class="tdr">themselves</td><td class="tdu1">They blamed <b>themselves</b>.</td><td class="tdu2">They did it <b>by themselves</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tipwrap">
+    <div class="tipbox" style="border-color:#A855F7;"><h4 style="color:#7C3AED;">🔵 Singular (-self)</h4><ul>
+      <li>I → my<b>self</b></li><li>You → your<b>self</b></li><li>He → him<b>self</b></li>
+      <li>She → her<b>self</b></li><li>It → it<b>self</b></li><li>Kết thúc <b style="color:#D97706;">-self</b></li>
+    </ul></div>
+    <div class="tipbox" style="border-color:#F97316;"><h4 style="color:#EA580C;">🟠 Plural (-selves)</h4><ul>
+      <li>We → our<b>selves</b></li><li>You → your<b>selves</b></li><li>They → them<b>selves</b></li>
+      <li>Kết thúc <b style="color:#D97706;">-selves</b></li><li>Số nhiều → thêm "s"</li>
+    </ul></div>
+    <div class="tipbox" style="border-color:#EF4444;"><h4 style="color:#B91C1C;">❌ Lỗi Thường Gặp</h4><ul>
+      <li>❌ She cut <s>hisself</s></li><li>✅ She cut <b style="color:#D97706;">herself</b></li>
+      <li>❌ by <s>ourself</s></li><li>✅ by <b style="color:#D97706;">ourselves</b></li>
+      <li>❌ cat hurt <s>himself</s></li><li>✅ cat hurt <b style="color:#D97706;">itself</b></li>
+    </ul></div>
+    <div class="tipbox" style="border-color:#22C55E;"><h4 style="color:#15803D;">✅ Mẹo Nhớ Nhanh</h4><ul>
+      <li>Số ít → <b style="color:#D97706;">-self</b></li><li>Số nhiều → <b style="color:#D97706;">-selves</b></li>
+      <li>He → him<b>self</b> (không hisself)</li><li>"by + reflexive" = 1 mình</li>
+      <li>Reflexive ≠ subject pronoun</li>
+    </ul></div>
+  </div>
+</div>
+
+</div><!-- .page -->
+<footer>🌈 Reflexive Pronouns • Học vui mỗi ngày • Nhấn nút màu để nghe audio! 🎵</footer>
+
+<script>
+// TABS
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+  });
+});
+
+// AUDIO: try loading .wav file; fallback to Web Speech API TTS
+let curBtn = null, curAudio = null;
+
+function play(btn, filePath, ttsText) {
+  // if same button clicked while playing → stop
+  if (curBtn === btn) { stopAll(); curBtn = null; return; }
+  stopAll();
+
+  const audio = new Audio(filePath);
+  audio.playbackRate = 0.9;
+
+  audio.addEventListener('canplaythrough', () => {
+    setPlay(btn); curAudio = audio; audio.play();
+  }, { once: true });
+  audio.addEventListener('ended', () => { clearBtn(btn); curBtn = null; curAudio = null; });
+  audio.addEventListener('error',  () => { tts(btn, ttsText); });
+  audio.load();
+}
+
+function tts(btn, text) {
+  if (!text || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05;
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find(v => v.lang.startsWith('en-US') && /Samantha|Karen|Zira/i.test(v.name))
+          || vs.find(v => v.lang.startsWith('en-US'))
+          || vs.find(v => v.lang.startsWith('en'));
+  if (v) u.voice = v;
+  setPlay(btn);
+  u.onend = u.onerror = () => { clearBtn(btn); curBtn = null; };
+  speechSynthesis.speak(u);
+}
+
+function setPlay(btn) {
+  curBtn = btn;
+  btn.querySelector('.pi').textContent = '⏸';
+  btn.classList.add('playing');
+}
+function clearBtn(btn) {
+  if (!btn) return;
+  btn.querySelector('.pi').textContent = '▶';
+  btn.classList.remove('playing');
+}
+function stopAll() {
+  if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; curAudio = null; }
+  if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
+  clearBtn(curBtn);
+}
+
+window.speechSynthesis && speechSynthesis.getVoices();
+window.speechSynthesis && (speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices());
+
+// EXERCISE
+function pick(btn) {
+  if (btn.classList.contains('locked')) return;
+  btn.closest('.cw').querySelectorAll('.cb').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function check() {
+  let ok = 0;
+  document.querySelectorAll('.cb').forEach(b => {
+    b.classList.add('locked');
+    const isC = b.dataset.correct === 'true', isSel = b.classList.contains('selected');
+    if (isSel && isC)  { b.classList.add('correct'); ok++; }
+    else if (isSel)    { b.classList.add('wrong'); }
+    else if (!isSel && isC) { b.classList.add('correct'); }
+  });
+  document.getElementById('snum').textContent = ok + '/8';
+  const M = [
+    ['💪 Cố lên! Học lại rồi thử tiếp!','Xem lại bảng tổng hợp và ghi chú!'],
+    ['📚 Khá ổn! Ôn lại thêm chút!','Good try! Đọc lại phần Ghi Chú nhé!'],
+    ['😊 Làm tốt lắm! Gần đúng hết!','Great job! Xem lại câu sai nhé!'],
+    ['🎉 Xuất sắc! Tất cả đều đúng!','Perfect! Bạn đã nắm vững rồi! 🌟'],
+  ];
+  const i = ok === 8 ? 3 : ok >= 6 ? 2 : ok >= 4 ? 1 : 0;
+  document.getElementById('smsg').textContent = M[i][0];
+  document.getElementById('ssub').textContent = M[i][1];
+  const sc = document.getElementById('scard');
+  sc.classList.add('show');
+  document.getElementById('chkBtn').disabled = true;
+  sc.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+function reset() {
+  document.querySelectorAll('.cb').forEach(b => b.classList.remove('selected','correct','wrong','locked'));
+  document.getElementById('scard').classList.remove('show');
+  document.getElementById('chkBtn').disabled = false;
+}
+function toggleNote(){
+  var box = document.getElementById("noteBox");
+  box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+</script>
+</body>
+</html>
